@@ -48,3 +48,12 @@ by_category = runs.groupBy("category", "condition").agg(
 )
 by_category.write.format("delta").mode("overwrite").save(path("gold", "errors_by_category"))
 display(by_category.orderBy("category", "condition"))
+
+# COMMAND ----------
+
+# Every wrong run, for the failure analysis.
+failures = runs.filter(~F.col("correct")).select(
+    "run_id", "condition", "category", "request", "calls", "missed", "extra", "answer"
+)
+failures.write.format("delta").mode("append").save(path("gold", "failures"))
+display(failures.orderBy("condition", "request"))
