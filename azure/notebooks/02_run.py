@@ -5,7 +5,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install "anthropic>=0.80" "fastmcp>=3,<4" "jsonschema>=4" "pydantic>=2" "python-dotenv>=1"
+# MAGIC %pip install -r ../requirements.txt
 
 # COMMAND ----------
 
