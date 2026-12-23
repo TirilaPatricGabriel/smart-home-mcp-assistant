@@ -1,0 +1,42 @@
+{
+  "vague": {
+    "description": "Unlock.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Unlock a door.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Unlock a door lock. Only when the user clearly asks for it, and never when nobody is at home.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a lock."
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

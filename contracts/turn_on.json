@@ -1,0 +1,42 @@
+{
+  "vague": {
+    "description": "Turn on.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Turn on a device.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Turn on a light, fan, switch or oven. Not for doors, blinds or thermostats. Never turn on the oven when nobody is at home.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a light, fan, switch or oven."
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

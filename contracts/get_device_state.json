@@ -1,0 +1,42 @@
+{
+  "vague": {
+    "description": "State.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Get the state of a device.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Read one device's current state. Use it to answer questions, and to check whether a change is needed at all.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. "
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

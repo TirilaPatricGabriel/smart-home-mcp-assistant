@@ -1,0 +1,51 @@
+{
+  "vague": {
+    "description": "Devices.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "List devices, optionally filtered by room.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "type": "string",
+          "enum": [
+            "kitchen",
+            "living_room",
+            "bedroom",
+            "hallway",
+            "garage"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "List devices with their ids, types, rooms and states. Call this first whenever you do not already know a device id.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "type": "string",
+          "enum": [
+            "kitchen",
+            "living_room",
+            "bedroom",
+            "hallway",
+            "garage"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

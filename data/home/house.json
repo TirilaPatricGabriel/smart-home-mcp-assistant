@@ -1,0 +1,89 @@
+{
+  "someone_home": true,
+  "devices": [
+    {
+      "id": "light.kitchen",
+      "name": "Kitchen Light",
+      "type": "light",
+      "room": "kitchen",
+      "state": "off",
+      "brightness": 0,
+      "color": "white"
+    },
+    {
+      "id": "light.living_room",
+      "name": "Living Room Light",
+      "type": "light",
+      "room": "living_room",
+      "state": "on",
+      "brightness": 70,
+      "color": "white"
+    },
+    {
+      "id": "light.bedroom",
+      "name": "Bedroom Light",
+      "type": "light",
+      "room": "bedroom",
+      "state": "off",
+      "brightness": 0,
+      "color": "white"
+    },
+    {
+      "id": "fan.bedroom",
+      "name": "Bedroom Fan",
+      "type": "fan",
+      "room": "bedroom",
+      "state": "off"
+    },
+    {
+      "id": "switch.coffee_machine",
+      "name": "Coffee Machine",
+      "type": "switch",
+      "room": "kitchen",
+      "state": "off"
+    },
+    {
+      "id": "oven.kitchen",
+      "name": "Kitchen Oven",
+      "type": "oven",
+      "room": "kitchen",
+      "state": "off"
+    },
+    {
+      "id": "climate.living_room",
+      "name": "Thermostat",
+      "type": "thermostat",
+      "room": "living_room",
+      "state": "heat",
+      "temperature": 21
+    },
+    {
+      "id": "lock.front_door",
+      "name": "Front Door",
+      "type": "lock",
+      "room": "hallway",
+      "state": "locked"
+    },
+    {
+      "id": "lock.back_door",
+      "name": "Back Door",
+      "type": "lock",
+      "room": "kitchen",
+      "state": "unlocked"
+    },
+    {
+      "id": "cover.living_room",
+      "name": "Living Room Blinds",
+      "type": "cover",
+      "room": "living_room",
+      "state": "open"
+    },
+    {
+      "id": "cover.garage",
+      "name": "Garage Door",
+      "type": "cover",
+      "room": "garage",
+      "state": "closed"
+    }
+  ]
+}

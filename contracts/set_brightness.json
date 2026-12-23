@@ -1,0 +1,55 @@
+{
+  "vague": {
+    "description": "Brightness.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {},
+        "brightness": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Set the brightness of a light.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        },
+        "brightness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "device_id",
+        "brightness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Set a light's brightness as a percentage. 0 turns it off, 100 is brightest. A fraction such as 0.5 means 0.5 percent, not half.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a light."
+        },
+        "brightness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "device_id",
+        "brightness"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
