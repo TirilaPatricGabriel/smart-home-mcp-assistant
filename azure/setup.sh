@@ -55,6 +55,10 @@ echo "== Databricks: let Data Factory run that one job"
 APP_ID=$(az ad sp show --id "$(az resource show --ids "$FACTORY_ID" --query identity.principalId -o tsv)" --query appId -o tsv)
 dbx post /api/2.0/preview/scim/v2/ServicePrincipals --headers "Content-Type=application/scim+json" -o none \
   --body "{\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:ServicePrincipal\"],\"applicationId\":\"$APP_ID\",\"displayName\":\"$FACTORY\"}" || echo "(already added?)"
+# Without workspace access (not admin), the job permission cannot be used.
+SP_ID=$(dbx get "/api/2.0/preview/scim/v2/ServicePrincipals?filter=applicationId+eq+$APP_ID" --query 'Resources[0].id' -o tsv)
+dbx patch "/api/2.0/preview/scim/v2/ServicePrincipals/$SP_ID" --headers "Content-Type=application/scim+json" -o none \
+  --body '{"schemas":["urn:ietf:params:scim:api:messages:2.0:PatchOp"],"Operations":[{"op":"add","path":"entitlements","value":[{"value":"workspace-access"}]}]}'
 dbx patch "/api/2.0/permissions/jobs/$JOB_ID" -o none \
   --body "{\"access_control_list\":[{\"service_principal_name\":\"$APP_ID\",\"permission_level\":\"CAN_MANAGE_RUN\"}]}"
 
