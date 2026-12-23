@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets (never commit keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+local.settings.json
+.databrickscfg
+.databricks/
+
+# Local run outputs
+runs/
+logs/
+*.log
+*.db
+*.sqlite
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Downloaded and generated data (rebuild from the scripts)
+data/raw/*
+data/bronze/
+data/silver/
+data/gold/
+!data/raw/README.md
