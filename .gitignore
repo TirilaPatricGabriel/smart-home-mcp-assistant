@@ -42,3 +42,6 @@ data/bronze/
 data/silver/
 data/gold/
 !data/raw/README.md
+
+# Local notes
+docs/SETUP.local.md

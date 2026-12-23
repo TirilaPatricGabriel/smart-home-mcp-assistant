@@ -18,6 +18,7 @@ class Run:
     input_tokens: int = 0
     output_tokens: int = 0
     seconds: float = 0.0
+    failed_calls: int = 0
 
 
 async def run_request(request: str, server: FastMCP, llm, model: str) -> Run:
@@ -54,6 +55,7 @@ async def call_tools(mcp: Client, response, run: Run) -> list[dict]:
             continue
         run.calls.append((block.name, block.input))
         result = await mcp.call_tool(block.name, block.input, raise_on_error=False)
+        run.failed_calls += result.is_error
         results.append(
             {
                 "type": "tool_result",

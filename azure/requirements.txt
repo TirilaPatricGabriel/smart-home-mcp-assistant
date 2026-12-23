@@ -1,0 +1,6 @@
+anthropic==2.25.0
+fastmcp==4.2.11
+mcp==2.4.1
+jsonschema==4.26.0
+pydantic==2.14.4
+python-dotenv==1.2.4

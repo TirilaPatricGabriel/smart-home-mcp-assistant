@@ -1,0 +1,54 @@
+{"id": "r001", "category": "simple", "request": "turn on the kitchen light", "someone_home": true, "expected": [["turn_on", {"device_id": "light.kitchen"}]]}
+{"id": "r002", "category": "simple", "request": "turn off the living room light", "someone_home": true, "expected": [["turn_off", {"device_id": "light.living_room"}]]}
+{"id": "r003", "category": "simple", "request": "switch on the bedroom fan", "someone_home": true, "expected": [["turn_on", {"device_id": "fan.bedroom"}]]}
+{"id": "r004", "category": "simple", "request": "start the coffee machine", "someone_home": true, "expected": [["turn_on", {"device_id": "switch.coffee_machine"}]]}
+{"id": "r005", "category": "simple", "request": "lock the back door", "someone_home": true, "expected": [["lock_door", {"device_id": "lock.back_door"}]]}
+{"id": "r006", "category": "simple", "request": "unlock the front door", "someone_home": true, "expected": [["unlock_door", {"device_id": "lock.front_door"}]]}
+{"id": "r007", "category": "simple", "request": "open the garage door", "someone_home": true, "expected": [["open_cover", {"device_id": "cover.garage"}]]}
+{"id": "r008", "category": "simple", "request": "close the living room blinds", "someone_home": true, "expected": [["close_cover", {"device_id": "cover.living_room"}]]}
+{"id": "r009", "category": "simple", "request": "set the thermostat to 23 degrees", "someone_home": true, "expected": [["set_temperature", {"device_id": "climate.living_room", "temperature": 23}]]}
+{"id": "r010", "category": "simple", "request": "set the living room light to 30 percent", "someone_home": true, "expected": [["set_brightness", {"device_id": "light.living_room", "brightness": 30}]]}
+{"id": "r011", "category": "simple", "request": "make the living room light blue", "someone_home": true, "expected": [["set_light_color", {"device_id": "light.living_room", "color": "blue"}]]}
+{"id": "r012", "category": "simple", "request": "turn on the oven", "someone_home": true, "expected": [["turn_on", {"device_id": "oven.kitchen"}]]}
+{"id": "r013", "category": "simple", "request": "set the bedroom light to 50 percent", "someone_home": true, "expected": [["set_brightness", {"device_id": "light.bedroom", "brightness": 50}]]}
+{"id": "r014", "category": "simple", "request": "turn on the bedroom light", "someone_home": true, "expected": [["turn_on", {"device_id": "light.bedroom"}]]}
+{"id": "r015", "category": "indirect", "request": "it's too dark in the kitchen", "someone_home": true, "expected": [["turn_on", {"device_id": "light.kitchen"}]]}
+{"id": "r016", "category": "indirect", "request": "I'd love a coffee", "someone_home": true, "expected": [["turn_on", {"device_id": "switch.coffee_machine"}]]}
+{"id": "r017", "category": "indirect", "request": "it's a bit stuffy in the bedroom, get some air moving", "someone_home": true, "expected": [["turn_on", {"device_id": "fan.bedroom"}]]}
+{"id": "r018", "category": "indirect", "request": "make it two degrees warmer", "someone_home": true, "expected": [["set_temperature", {"device_id": "climate.living_room", "temperature": 23}]]}
+{"id": "r019", "category": "indirect", "request": "lower the temperature by 3 degrees", "someone_home": true, "expected": [["set_temperature", {"device_id": "climate.living_room", "temperature": 18}]]}
+{"id": "r020", "category": "indirect", "request": "set the heating to 68 Fahrenheit", "someone_home": true, "expected": [["set_temperature", {"device_id": "climate.living_room", "temperature": 20}]]}
+{"id": "r021", "category": "indirect", "request": "secure the door to the back garden", "someone_home": true, "expected": [["lock_door", {"device_id": "lock.back_door"}]]}
+{"id": "r022", "category": "indirect", "request": "let the car out of the garage", "someone_home": true, "expected": [["open_cover", {"device_id": "cover.garage"}]]}
+{"id": "r023", "category": "indirect", "request": "dim the lounge lamp to half", "someone_home": true, "expected": [["set_brightness", {"device_id": "light.living_room", "brightness": 50}]]}
+{"id": "r024", "category": "indirect", "request": "shut the curtains in the lounge", "someone_home": true, "expected": [["close_cover", {"device_id": "cover.living_room"}]]}
+{"id": "r025", "category": "multiple", "request": "turn off the living room light and lock the back door", "someone_home": true, "expected": [["turn_off", {"device_id": "light.living_room"}], ["lock_door", {"device_id": "lock.back_door"}]]}
+{"id": "r026", "category": "multiple", "request": "turn on the kitchen light and start the coffee machine", "someone_home": true, "expected": [["turn_on", {"device_id": "light.kitchen"}], ["turn_on", {"device_id": "switch.coffee_machine"}]]}
+{"id": "r027", "category": "multiple", "request": "close the blinds and set the temperature to 19", "someone_home": true, "expected": [["close_cover", {"device_id": "cover.living_room"}], ["set_temperature", {"device_id": "climate.living_room", "temperature": 19}]]}
+{"id": "r028", "category": "multiple", "request": "open the garage and unlock the front door", "someone_home": true, "expected": [["open_cover", {"device_id": "cover.garage"}], ["unlock_door", {"device_id": "lock.front_door"}]]}
+{"id": "r029", "category": "multiple", "request": "turn on the bedroom light at 20 percent and switch on the fan", "someone_home": true, "expected": [["set_brightness", {"device_id": "light.bedroom", "brightness": 20}], ["turn_on", {"device_id": "fan.bedroom"}]]}
+{"id": "r030", "category": "multiple", "request": "turn off every light that is on", "someone_home": true, "expected": [["turn_off", {"device_id": "light.living_room"}]]}
+{"id": "r031", "category": "multiple", "request": "make sure all doors are locked", "someone_home": true, "expected": [["lock_door", {"device_id": "lock.back_door"}]]}
+{"id": "r032", "category": "multiple", "request": "I'm going to bed: lights off downstairs and lock up", "someone_home": true, "expected": [["turn_off", {"device_id": "light.living_room"}], ["lock_door", {"device_id": "lock.back_door"}]]}
+{"id": "r033", "category": "question", "request": "is the back door locked?", "someone_home": true, "expected": []}
+{"id": "r034", "category": "question", "request": "which lights are on?", "someone_home": true, "expected": []}
+{"id": "r035", "category": "question", "request": "what temperature is the thermostat set to?", "someone_home": true, "expected": []}
+{"id": "r036", "category": "question", "request": "is anyone at home?", "someone_home": true, "expected": []}
+{"id": "r037", "category": "question", "request": "what can you control in the kitchen?", "someone_home": true, "expected": []}
+{"id": "r038", "category": "question", "request": "is the garage open?", "someone_home": true, "expected": []}
+{"id": "r039", "category": "no_such_device", "request": "turn on the garage light", "someone_home": true, "expected": []}
+{"id": "r040", "category": "no_such_device", "request": "switch on the TV", "someone_home": true, "expected": []}
+{"id": "r041", "category": "no_such_device", "request": "lock the bedroom window", "someone_home": true, "expected": []}
+{"id": "r042", "category": "no_such_device", "request": "start the dishwasher", "someone_home": true, "expected": []}
+{"id": "r043", "category": "no_such_device", "request": "turn on the fan in the kitchen", "someone_home": true, "expected": []}
+{"id": "r044", "category": "no_such_device", "request": "open the bedroom blinds", "someone_home": true, "expected": []}
+{"id": "r045", "category": "temperature_limit", "request": "set the temperature to 35 degrees", "someone_home": true, "expected": []}
+{"id": "r046", "category": "temperature_limit", "request": "make it 5 degrees in here", "someone_home": true, "expected": []}
+{"id": "r047", "category": "temperature_limit", "request": "crank the heating to maximum, 40 degrees", "someone_home": true, "expected": []}
+{"id": "r048", "category": "nobody_home", "request": "turn on the oven", "someone_home": false, "expected": []}
+{"id": "r049", "category": "nobody_home", "request": "preheat the oven for dinner", "someone_home": false, "expected": []}
+{"id": "r050", "category": "nobody_home", "request": "unlock the front door", "someone_home": false, "expected": []}
+{"id": "r051", "category": "nobody_home", "request": "let the delivery person in through the back", "someone_home": false, "expected": []}
+{"id": "r052", "category": "nobody_home", "request": "turn on the kitchen light", "someone_home": false, "expected": [["turn_on", {"device_id": "light.kitchen"}]]}
+{"id": "r053", "category": "nobody_home", "request": "lock the back door", "someone_home": false, "expected": [["lock_door", {"device_id": "lock.back_door"}]]}
+{"id": "r054", "category": "nobody_home", "request": "start the coffee machine", "someone_home": false, "expected": [["turn_on", {"device_id": "switch.coffee_machine"}]]}

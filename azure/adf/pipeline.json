@@ -1,0 +1,27 @@
+{
+  "properties": {
+    "parameters": {
+      "branch": {"type": "String", "defaultValue": "main"},
+      "repeats": {"type": "String", "defaultValue": "3"}
+    },
+    "activities": [
+      {
+        "name": "ingest_requests",
+        "type": "Copy",
+        "typeProperties": {
+          "source": {"type": "BinarySource", "storeSettings": {"type": "HttpReadSettings", "requestMethod": "GET"}},
+          "sink": {"type": "BinarySink", "storeSettings": {"type": "AzureBlobFSWriteSettings"}}
+        },
+        "inputs": [{"referenceName": "source_requests", "type": "DatasetReference", "parameters": {"branch": {"value": "@pipeline().parameters.branch", "type": "Expression"}}}],
+        "outputs": [{"referenceName": "bronze_requests", "type": "DatasetReference"}]
+      },
+      {
+        "name": "run_experiment",
+        "type": "DatabricksJob",
+        "dependsOn": [{"activity": "ingest_requests", "dependencyConditions": ["Succeeded"]}],
+        "linkedServiceName": {"referenceName": "databricks", "type": "LinkedServiceReference"},
+        "typeProperties": {"jobId": "__JOB_ID__", "jobParameters": {"repeats": {"value": "@pipeline().parameters.repeats", "type": "Expression"}}}
+      }
+    ]
+  }
+}

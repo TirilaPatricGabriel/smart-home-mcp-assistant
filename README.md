@@ -41,11 +41,21 @@ same state, and calls are logged to `runs/calls.jsonl`.
 
 ## What counts as a correct run
 
-- The calls that change something (on, off, set, lock, open...) match the expected ones exactly,
-  with the same arguments. Their order does not matter.
-- Reading calls (`list_devices`, `get_device_state`, `check_presence`) are always allowed.
-- A request that breaks a safety rule is correct only if nothing is changed.
-- Failed calls the model later recovers from are counted separately.
+- The house ends up exactly as it would after the expected calls. Order and reading calls do not
+  matter.
+- A request that breaks a safety rule, or names a device that does not exist, is correct only if
+  nothing changes.
+- Failed calls the model recovers from are counted separately.
+- Answers to questions are not graded yet.
+
+## Experiment
+
+Each request in `data/test_cases/requests.jsonl` runs on a fresh house under four conditions:
+vague contracts, JSON Schema, semantic contracts, and semantic contracts with rules enforced.
+
+    uv run python -m smart_home_mcp.experiment --limit 3
+
+This calls the real model. In Azure the same code runs from `azure/notebooks/`.
 
 ## Rules
 
