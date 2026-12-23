@@ -1,74 +1,79 @@
-"""MCP server. Tool code is written once; the contract variant decides what the LLM sees."""
+"""MCP server"""
 
 import hashlib
 import importlib
 import json
+import logging
 import pkgutil
 from collections.abc import Callable
-from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 from fastmcp.tools import Tool, ToolResult
+from pydantic import ConfigDict
 
-from smart_home_mcp import tools
+from smart_home_mcp import call_log, rules, tools
 from smart_home_mcp.config import ROOT, Settings, load_settings
+from smart_home_mcp.home import House
 
 CONTRACTS = ROOT / "contracts"
+HOUSE = ROOT / "data" / "home" / "house.json"
 
-
-def load_contract(variant: str, name: str, contracts: Path = CONTRACTS) -> dict[str, Any]:
-    """Read contracts/<variant>/<tool>.json: {"description": ..., "parameters": ...}."""
-    return json.loads((contracts / variant / f"{name}.json").read_text(encoding="utf-8"))
+# Failed calls are expected here and go to the call log, so hide FastMCP's tracebacks.
+logging.getLogger("fastmcp").setLevel(logging.CRITICAL)
 
 
 class ContractTool(Tool):
     """A tool whose description and schema come from a contract file."""
 
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
     handler: Callable[..., dict]
-    variant: str
+    house: House
+    settings: Settings
     contract_hash: str
-    call_log: Path
 
     async def run(self, arguments: dict[str, Any]) -> ToolResult:
+        violation = rules.check(self.house, self.name, arguments)
         record = {
-            "time": datetime.now(UTC).isoformat(),
-            "variant": self.variant,
+            "variant": self.settings.variant,
             "contract": self.contract_hash,
             "tool": self.name,
             "arguments": arguments,
+            "violation": violation,
         }
         try:
-            result = self.handler(**arguments)
-            record["result"] = result
+            if violation and self.settings.enforce_rules:
+                raise ToolError(violation)
+            result = self.handler(self.house, **arguments)
             return ToolResult(structured_content=result)
         except Exception as error:
             record["error"] = f"{type(error).__name__}: {error}"
             raise
         finally:
-            self.call_log.parent.mkdir(parents=True, exist_ok=True)
-            with self.call_log.open("a", encoding="utf-8") as log:
-                log.write(json.dumps(record, default=str) + "\n")
+            call_log.append(self.settings.call_log, record)
+
+
+def load_contract(name: str, variant: str) -> dict[str, Any]:
+    contracts = json.loads((CONTRACTS / f"{name}.json").read_text(encoding="utf-8"))
+    return contracts[variant]
 
 
 def discover_tools() -> dict[str, Callable[..., dict]]:
-    """Every module in tools/ is one tool: its file name is the tool name, handle() runs it."""
+    """Every module in tools/ is one tool: its file name is the tool name."""
     return {
         module.name: importlib.import_module(f"{tools.__name__}.{module.name}").handle
         for module in pkgutil.iter_modules(tools.__path__)
     }
 
 
-def create_server(
-    settings: Settings | None = None,
-    handlers: dict[str, Callable[..., dict]] | None = None,
-    contracts: Path = CONTRACTS,
-) -> FastMCP:
+def create_server(settings: Settings | None = None, house: House | None = None) -> FastMCP:
     settings = settings or load_settings()
+    house = house or House.load(HOUSE)
     server = FastMCP("smart-home")
-    for name, handler in (discover_tools() if handlers is None else handlers).items():
-        contract = load_contract(settings.variant, name, contracts)
+    for name, handler in discover_tools().items():
+        contract = load_contract(name, settings.variant)
         digest = hashlib.sha256(json.dumps(contract, sort_keys=True).encode()).hexdigest()[:12]
         server.add_tool(
             ContractTool(
@@ -76,9 +81,9 @@ def create_server(
                 description=contract["description"],
                 parameters=contract["parameters"],
                 handler=handler,
-                variant=settings.variant,
+                house=house,
+                settings=settings,
                 contract_hash=digest,
-                call_log=settings.call_log,
             )
         )
     return server

@@ -1,0 +1,42 @@
+{
+  "vague": {
+    "description": "Turn off.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Turn off a device.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Turn off a light, fan, switch or oven. Not for doors, blinds or thermostats.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a light, fan, switch or oven."
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

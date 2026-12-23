@@ -1,0 +1,42 @@
+{
+  "vague": {
+    "description": "Open.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Open a cover.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Open blinds or the garage door. Not for locks.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a cover."
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

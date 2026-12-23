@@ -1,0 +1,27 @@
+{
+  "vague": {
+    "description": "Presence.",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "schema": {
+    "description": "Check whether someone is at home.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Tell whether anyone is at home. Call this before turning on the oven or unlocking a door.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "vague": {
+    "description": "Color.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {},
+        "color": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Set the color of a light.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id",
+        "color"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Change a light's color; this also turns it on. Use a plain color name.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a light."
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "device_id",
+        "color"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "vague": {
+    "description": "Temperature.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {},
+        "temperature": {}
+      }
+    }
+  },
+  "schema": {
+    "description": "Set a thermostat's temperature.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 16,
+          "maximum": 28
+        }
+      },
+      "required": [
+        "device_id",
+        "temperature"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "semantic": {
+    "description": "Set the target temperature in degrees Celsius, from 16 to 28. Convert Fahrenheit first. For relative requests such as 'warmer', read the current temperature and change it by 2.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "description": "Exact device id as returned by list_devices (for example 'light.kitchen'), never the spoken name. Must be a thermostat."
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 16,
+          "maximum": 28
+        }
+      },
+      "required": [
+        "device_id",
+        "temperature"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
