@@ -1,0 +1,1 @@
+{"properties": {"type": "Binary", "linkedServiceName": {"referenceName": "github", "type": "LinkedServiceReference"}, "parameters": {"branch": {"type": "String"}}, "typeProperties": {"location": {"type": "HttpServerLocation", "relativeUrl": {"value": "@concat(dataset().branch, '/data/test_cases/requests.jsonl')", "type": "Expression"}}}}}

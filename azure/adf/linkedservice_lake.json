@@ -1,0 +1,1 @@
+{"properties": {"type": "AzureBlobFS", "typeProperties": {"url": "https://__STORAGE__.dfs.core.windows.net"}}}

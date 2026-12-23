@@ -1,0 +1,1 @@
+{"properties": {"type": "AzureDatabricks", "typeProperties": {"domain": "__DATABRICKS_URL__", "authentication": "MSI", "workspaceResourceId": "__WORKSPACE_ID__"}}}

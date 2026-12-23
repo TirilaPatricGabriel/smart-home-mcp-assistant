@@ -1,0 +1,1 @@
+{"properties": {"type": "Binary", "linkedServiceName": {"referenceName": "lake", "type": "LinkedServiceReference"}, "typeProperties": {"location": {"type": "AzureBlobFSLocation", "fileSystem": "bronze", "fileName": "requests.jsonl"}}}}
